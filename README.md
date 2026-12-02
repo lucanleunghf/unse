@@ -1,0 +1,34 @@
+# UNSE — Unified Neural Signal Engine
+
+*Working name. Pre-implementation research project.*
+
+One question: what if one tool could read ANY brain signal?
+
+UNSE is a planned unified engine for neural-signal processing: ingest any
+EEG / ECoG / spike format, translate it into a common representation (the
+Universal Signal Object), flatten it into analysis-ready form, and decode
+it — with benchmarks that report the truth, even when UNSE loses.
+
+**Status: planning stage.** The design documents are complete and current.
+The code is empty scaffolding — no logic has been written yet. Implementation
+follows the phased plan in `docs/PLAN.md`.
+
+## Repository map
+
+- `docs/PLAN.md` — the technical plan (phases, stack, risks)
+- `docs/PLAN_PLAIN_ENGLISH.md` — the same plan, plain-English
+- `docs/FOLDER_GUIDE.md` — the repo map, for non-engineers
+- `docs/LOG.md` — development log
+- `unse/` — package skeleton (empty for now)
+- `benchmarks/` — the testing ground (datasets stay out of version control)
+
+## Author
+
+Hoi Fung Lucan Leung — MRes Neurotechnology (Distinction), Imperial College
+London. Contact via [lucanleung.com](https://lucanleung.com).
+
+## License
+
+**None granted.** © 2026. All rights reserved. This is a research preview
+published for review; code and docs may not be reused without written
+permission. Licensing will be decided as the project matures.

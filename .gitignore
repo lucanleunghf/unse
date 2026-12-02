@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Large datasets stay out of version control (see docs/FOLDER_GUIDE.md)
+benchmarks/data/*
+!benchmarks/data/.gitkeep
+
+# Internal document — kept on disk, excluded from the public repo
+.src/meta-hackathon-project-UNSE-proposal.md

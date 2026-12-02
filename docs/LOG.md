@@ -1,0 +1,38 @@
+# UNSE — Development Log
+
+## 2026-11-05
+- **Planning complete.** Scope locked: universal neural signal abstraction layer (ingest → flatten → decode), evolved from the original idea documents (see `.src/`; one internal document is excluded from the public repo).
+- **Key decisions:**
+  - Language: Python-first with production-grade engineering (strict typing, uv, pyright, ruff, pytest). Rust hot-path deferred behind clean interface boundary.
+  - Interfaces: Python library + Typer CLI + FastMCP server for AI agents (hybrid: deterministic DSP + autoML decoder search the agent can guide).
+  - Build order: core vertical slice first (USO → ingestion → flatten → benchmark), MCP layer last.
+  - **Phase 4 framed as controlled 3-arm experiment** (flatten-on / flatten-off / raw-MNE baseline) — honest reporting regardless of outcome.
+- **Repo arranged:** `unse/{core,ingest,flatten,decode,mcp,cli}`, `benchmarks/{data,results}`, `tests/`, `docs/`, `assets/`, `.src/` (original planning docs).
+- **Status:** plan approved, structure created. Next: Phase 1 — scaffold package + Universal Signal Object.
+- **Added `docs/FOLDER_GUIDE.md`:** plain-English table of contents explaining every folder's purpose for non-engineers.
+- **Added `docs/PLAN_PLAIN_ENGLISH.md`:** the full 5-phase plan elaborated in plain English — problem statement, the flattening "big bet" and its 3-arm contest, per-phase goals with "done when" criteria, build-order rationale, and honest risk table. Linked from FOLDER_GUIDE.
+
+## 2026-11-05 (session 2)
+- **Identity settled:** UNSE is an **engine + library** — never an "app," not an AI "skill." Interfaces: library, CLI, API, MCP tools, dashboard. Positioning line: *"a reproducible neural-signal engine — accessible as a library, CLI, API, AI-agent toolkit, and dashboard."* Vocabulary section added to PLAN.md; "How to Talk About UNSE" section added to PLAN_PLAIN_ENGLISH.md.
+- **Phase 6 approved: Signal Inspector Dashboard** (`unse/dashboard/`, folder created). FastAPI + web frontend; views: Ingest / Inspect / Flatten (before-after) / Decode (contest scoreboard). Rules: dashboard only visualises the engine (zero duplicated logic); every view carries a reproducibility footer (input hash + op chain). Est. 1–2 weeks post-Phase 5.
+- **Docs updated:** PLAN.md (terminology, Phase 6, layout), PLAN_PLAIN_ENGLISH.md (identity + Phase 6 plain English), FOLDER_GUIDE.md (dashboard row).
+- **Status:** all planning docs current. Next: Phase 1 implementation — package scaffold + Universal Signal Object.
+
+## 2026-12-01
+- **Project renamed: formerly NOUS → now UNSE (Unified Neural Signal Engine).** Root folder is now `unified-neural-signal-engine/`; main package folder `unse/{core,ingest,flatten,decode,mcp,cli,dashboard}`. The two folder renames were done in an earlier session; this session verified all materials intact and completed the rebrand.
+- **Rebrand scrub applied everywhere:** PLAN.md (title, terminology, layout tree, phase paths, `.unse` persistence format), PLAN_PLAIN_ENGLISH.md, FOLDER_GUIDE.md (folder refs + TOC anchor), this log's earlier entries, and the `.src/` originals (both files renamed and rebranded). No code or `pyproject.toml` existed yet, so nothing else referenced the old name.
+- **Status:** rename complete; all materials intact. Next: Phase 1 implementation — package scaffold + Universal Signal Object.
+
+## 2026-12-01 (session 2)
+- **Agent handoff created:** `CLAUDE.md` in the repo root — a thin router (doc read order, session-log discipline, the tentative-name open item, current status). It deliberately points to `docs/` rather than duplicating it, per the project's own zero-duplication rule.
+- **FOLDER_GUIDE.md tidied:** added the `CLAUDE.md` row to the root-files table; noted the other three root files (`pyproject.toml`, `README.md`, `.gitignore`) are planned for Phase 1 and not yet present; fixed the workshop count (seven — `dashboard/` is the seventh).
+- **Housekeeping:** deleted the root `.DS_Store` (stale Finder metadata) so no hidden file carries traces of old folder names.
+- **Status:** folder structure matches the layout tree in `PLAN.md`. Next: Phase 1 implementation — package scaffold + Universal Signal Object.
+
+## 2026-12-02
+- **Public release prep.** Repository initialized for publication as a public GitHub repo (protected public: docs-only, planning stage, no license granted).
+- **Root files added:** `README.md` (front door — planning-stage labeled, author attribution), `pyproject.toml` (metadata stub only: name `unse`, v0.0.1, no dependencies, nothing buildable), `.gitignore`.
+- **Excluded from version control:** `.src/meta-hackathon-project-UNSE-proposal.md` (internal application draft — personal/strategic content; kept on disk, gitignored). `.src/project-UNSE-hypothesis.md` remains included.
+- **References to the excluded document generalized** in this log and `FOLDER_GUIDE.md`; the hackathon-origin mention was removed from the public history.
+- `.gitkeep` added to `benchmarks/data/`, `benchmarks/results/`, `assets/` to preserve the layout tree; `benchmarks/data/` contents stay ignored (large datasets).
+- **Status:** planning stage, unchanged — Phase 1 implementation is still the next step.

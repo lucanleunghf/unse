@@ -1,0 +1,9 @@
+# Metadata stub only — the code is empty scaffolding (planning stage).
+# Real packaging, dependencies, and tool config land with Phase 1 (docs/PLAN.md).
+# Name is a working placeholder (see CLAUDE.md open item).
+
+[project]
+name = "unse"
+version = "0.0.1"
+description = "UNSE — Unified Neural Signal Engine (planning stage)"
+requires-python = ">=3.11"
