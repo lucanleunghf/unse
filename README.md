@@ -4,10 +4,13 @@
 
 One question: what if one tool could read ANY brain signal?
 
-UNSE is a planned unified engine for neural-signal processing: ingest any
-EEG / ECoG / spike format, translate it into a common representation (the
-Universal Signal Object), flatten it into analysis-ready form, and decode
-it — with benchmarks that report the truth, even when UNSE loses.
+UNSE is a planned unified engine for neural-signal processing, designed to
+give any neural-signal format the same universal standard of quality
+processing: ingest, translate into a common representation (the Universal
+Signal Object), flatten into analysis-ready form, and decode — with
+benchmarks that report the truth, even when UNSE loses. The engine is
+format-agnostic by design; implementation begins with EEG, the most
+accessible starting point.
 
 **Status: planning stage.** The design documents are complete and current.
 The code is empty scaffolding — no logic has been written yet. Implementation
