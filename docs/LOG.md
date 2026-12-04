@@ -35,5 +35,8 @@
 - **Excluded from version control:** `.src/meta-hackathon-project-UNSE-proposal.md` (internal application draft — personal/strategic content; kept on disk, gitignored). `.src/project-UNSE-hypothesis.md` remains included.
 - **References to the excluded document generalized** in this log and `FOLDER_GUIDE.md`; the hackathon-origin mention was removed from the public history.
 - `.gitkeep` added to `benchmarks/data/`, `benchmarks/results/`, `assets/` to preserve the layout tree; `benchmarks/data/` contents stay ignored (large datasets).
-- **README reworded (same day):** first paragraph now states the format-agnostic design principle — any neural-signal format receives the same universal standard of quality processing; the engine is format-agnostic by design, with implementation beginning with EEG (the most accessible starting point).
+- **Status:** planning stage, unchanged — Phase 1 implementation is still the next step.
+
+## 2026-12-04
+- **README: AI-first design line added.** First paragraph now states the engine is designed AI-first — accessible as a library, CLI, API, and agent tools (MCP) — so an autonomous agent can build, operate, and tune it. Aligns the public front door with the design docs' agent-toolkit identity (PLAN.md interfaces) ahead of the Kimi for Science application, which cites the AI-first design and the FastMCP layer.
 - **Status:** planning stage, unchanged — Phase 1 implementation is still the next step.

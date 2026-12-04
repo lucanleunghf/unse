@@ -10,7 +10,9 @@ processing: ingest, translate into a common representation (the Universal
 Signal Object), flatten into analysis-ready form, and decode — with
 benchmarks that report the truth, even when UNSE loses. The engine is
 format-agnostic by design; implementation begins with EEG, the most
-accessible starting point.
+accessible starting point. The engine is designed AI-first — accessible as
+a library, CLI, API, and agent tools (MCP) — so an autonomous agent can
+build, operate, and tune it.
 
 **Status: planning stage.** The design documents are complete and current.
 The code is empty scaffolding — no logic has been written yet. Implementation
