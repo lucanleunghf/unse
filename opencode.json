@@ -7,7 +7,7 @@
     "anthropic": {
       "env": ["ANTHROPIC_AUTH_TOKEN"],
       "options": {
-        "baseURL": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic"
+        "baseURL": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic/v1"
       },
       "models": {
         "qwen4-max": {
