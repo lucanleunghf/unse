@@ -1,0 +1,18 @@
+{
+  "env": {
+    "ANTHROPIC_MODEL": "auto",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.6-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.8-flash",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen4-max",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "auto",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "983616"
+  },
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env*)"
+    ]
+  },
+  "model": "opus[1m]"
+}

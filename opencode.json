@@ -1,11 +1,27 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["CLAUDE.md"],
+  "model": "anthropic/qwen4-max",
+  "small_model": "anthropic/qwen3.6-flash",
   "providers": {
     "anthropic": {
       "settings": {
         "baseURL": "${ANTHROPIC_BASE_URL}",
         "apiKey": "{env:ANTHROPIC_AUTH_TOKEN}"
+      },
+      "models": {
+        "qwen4-max": {
+          "name": "Qwen4 Max (Alibaba token plan)",
+          "tool_call": true
+        },
+        "qwen3.8-flash": {
+          "name": "Qwen3.8 Flash (Alibaba token plan)",
+          "tool_call": true
+        },
+        "qwen3.6-flash": {
+          "name": "Qwen3.6 Flash (Alibaba token plan)",
+          "tool_call": true
+        }
       }
     }
   }
