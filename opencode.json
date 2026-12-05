@@ -3,11 +3,11 @@
   "instructions": ["CLAUDE.md"],
   "model": "anthropic/qwen4-max",
   "small_model": "anthropic/qwen3.6-flash",
-  "providers": {
+  "provider": {
     "anthropic": {
-      "settings": {
-        "baseURL": "${ANTHROPIC_BASE_URL}",
-        "apiKey": "{env:ANTHROPIC_AUTH_TOKEN}"
+      "env": ["ANTHROPIC_AUTH_TOKEN"],
+      "options": {
+        "baseURL": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic"
       },
       "models": {
         "qwen4-max": {
