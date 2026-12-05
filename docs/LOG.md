@@ -40,3 +40,9 @@
 ## 2026-12-04
 - **README: AI-first design line added.** First paragraph now states the engine is designed AI-first — accessible as a library, CLI, API, and agent tools (MCP) — so an autonomous agent can build, operate, and tune it. Aligns the public front door with the design docs' agent-toolkit identity (PLAN.md interfaces) ahead of the Kimi for Science application, which cites the AI-first design and the FastMCP layer.
 - **Status:** planning stage, unchanged — Phase 1 implementation is still the next step.
+
+## 2026-12-04 (session 2)
+- **Codespace environment added.** `.devcontainer/devcontainer.json` — Python 3.11 image, Node 20, postCreate installs the Claude Code + opencode CLIs plus the PLAN.md tool stack (uv, ruff, pyright, pytest). Any new or rebuilt codespace boots ready. Credentials stay out of the repo: `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL` live as GitHub Codespaces secrets, injected as environment variables at creation (backend: Claude via Alibaba Model Studio).
+- **`opencode.json` added:** anthropic provider routed to the Model Studio endpoint via `${ANTHROPIC_BASE_URL}` / `{env:ANTHROPIC_AUTH_TOKEN}` — references only, no literals, public-repo safe. `instructions: ["CLAUDE.md"]` makes opencode read the same router file as Claude Code.
+- **`.gitignore` hardened:** `.claude/settings.local.json` and `.env` excluded.
+- **Status:** planning stage, unchanged. The codespace stands up the Phase 1 build environment in advance of implementation.

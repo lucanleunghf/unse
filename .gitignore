@@ -17,3 +17,8 @@ benchmarks/data/*
 
 # Internal document — kept on disk, excluded from the public repo
 .src/meta-hackathon-project-UNSE-proposal.md
+
+# Agent credentials / local state — never commit
+.claude/settings.local.json
+.env
+
