@@ -61,3 +61,7 @@
 - **`docs/PHASE1.md` filed — Phase 1 execution plan (sprint draft).** Step-by-step build order (Steps 0–5: relay protocol → scaffold → provenance graph → Universal Signal Object → `.unse` Zarr persistence → close-out), binding design decisions (zarr layout: numeric-only signal array + metadata.json + provenance.jsonl; channel names in metadata, not zarr coords; uniform-sampling assumption in Phase 1), per-step test gates and commit points, carry-over into Phase 2 if credits remain.
 - **Execution model settled (two-subscription relay):** the GLM coding plan (opencode, local, expires tomorrow) is burned first on Phase 1; the Qwen token plan takes over afterwards via Claude Code — locally in this repo (already configured) or in the codespace. Git push/pull + `LOG.md` discipline is the handoff; sessions switch legs only at milestone boundaries. `CLAUDE.md` gains the session relay protocol as Step 0 of the sprint.
 - **Status:** Phase 1 execution pending — starts on the owner's go, per `docs/PHASE1.md`.
+
+## 2026-12-15 (session 3)
+- **Internal funding roadmap filed** (`.src/funding-roadmap.md`, gitignored — exists on disk only, never committed). Sequencing settled with the owner: the near-term entries are HKSTP Ideation (solo standard track, window 31 Dec–14 Jan), the Phase 1–2 build, and the YC Spring 2027 filing (deadline 15 Feb); everything else is an explicitly-labeled watch list. No strategic detail in this public entry, per the owner's instruction.
+- **Status:** planning stage, Phase 1 execution pending — unchanged.
