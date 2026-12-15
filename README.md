@@ -14,14 +14,23 @@ accessible starting point. The engine is designed AI-first — accessible as
 a library, CLI, API, and agent tools (MCP) — so an autonomous agent can
 build, operate, and tune it.
 
+December 2026: Meta FAIR's Universal Brain Model validated signal
+unification at the model layer. UNSE builds the layer it lacks — the
+processing standard that gets *any* format into shape for models like it:
+any format → Universal Signal Object → foundation models. See
+`docs/MODELS.md`.
+
 **Status: planning stage.** The design documents are complete and current.
-The code is empty scaffolding — no logic has been written yet. Implementation
-follows the phased plan in `docs/PLAN.md`.
+Positioning refreshed December 2026 after the Universal Brain Model
+release; see `docs/MODELS.md`. The code is empty scaffolding — no logic
+has been written yet. Implementation follows the phased plan in
+`docs/PLAN.md`.
 
 ## Repository map
 
 - `docs/PLAN.md` — the technical plan (phases, stack, risks)
 - `docs/PLAN_PLAIN_ENGLISH.md` — the same plan, plain-English
+- `docs/MODELS.md` — the model layer: bundled default, BYOK, verticals
 - `docs/FOLDER_GUIDE.md` — the repo map, for non-engineers
 - `docs/LOG.md` — development log
 - `unse/` — package skeleton (empty for now)

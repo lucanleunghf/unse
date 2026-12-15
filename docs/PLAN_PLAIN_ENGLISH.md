@@ -47,6 +47,19 @@ Whichever wins, we report it. If flattening loses, that's still a valuable scien
 
 ---
 
+## A New Neighbor Moved In (December 2026)
+
+While we were planning, Meta's research lab released a **Universal Brain Model**: a giant pre-trained "brain reader" that studied 113,000 hours of recordings and can summarise what a recording says — sleep stages, seizures, even which image a person was looking at. It is free to download, with one catch: it is a **picky eater**. It only accepts data that is already cleaned, labelled, and in a standard shape. Hand it a messy file from a random device and it refuses.
+
+That is good news for us, not bad: **someone built a brilliant guest, but nobody built the door.** UNSE is the door — and the kitchen that feeds the guest. The plan gains exactly one idea, borrowed from how this usually plays out in software:
+
+- **Borrow a brain, don't build one.** We wire Meta's model in as the default "reader" (free for research use), while the engine keeps working with any other model — including none.
+- **Grow specialists only where the borrowed one visibly fails** — for example, cheap consumer headsets. That is far future, and it will be decided by real usage, not guessed in advance.
+
+The full thinking lives in `docs/MODELS.md`. Nothing about the six phases below changes.
+
+---
+
 ## The Six Phases, In Order
 
 ### Phase 1 — Build the Foundation: the "Universal Signal Object"
@@ -96,6 +109,8 @@ Using two well-known public datasets (used by hundreds of researchers, so result
 
 The scoreboard goes in `benchmarks/results/`, along with an honest written conclusion.
 
+*(Added December 2026: once the "socket" from Phase 5 exists, a fourth contestant — the borrowed brain from the new neighbor above, running through UNSE — joins the contest as a separately-registered extension. The original three-way contest stays exactly as designed.)*
+
 **Done when:** the tables and charts exist, and the conclusion — whatever it is — is written down.
 
 ### Phase 5 — Opening It Up (Interfaces)
@@ -108,6 +123,8 @@ Three doors into the same house:
 - **Command line** — simple typed commands for humans: `unse ingest file.edf`, `unse flatten`, `unse decode`
 
 **Done when:** a person (or an AI) can go from raw file to trained decoder through any of the three doors.
+
+The house also gains a **socket** (added December 2026): pre-trained "borrowed brains" like Meta's Universal Brain Model can be plugged in as extra readers — swappable like appliances, never load-bearing.
 
 ### Phase 6 — The Window (Dashboard)
 
@@ -146,3 +163,4 @@ If the project stopped after Phase 3, it would already be a useful tool. That's 
 | Flattening might backfire | The most modern reading methods (deep learning) sometimes *use* the differences we remove. The contest is designed to reveal exactly this. |
 | Some noise can't be removed | No tool can fix a recording that was broken at capture. UNSE does its best and then *tells you* what it removed and how confident it is. |
 | Every brain is different | Making one decoder work for all people is an unsolved problem in the whole field. UNSE reduces the friction; it does not perform miracles. |
+| The borrowed brain could change under us | Meta's model is version 0.1 and its licence forbids commercial use. We keep it optional and swappable — the engine must never depend on any single guest. |

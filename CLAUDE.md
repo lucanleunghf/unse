@@ -6,11 +6,16 @@ A unified neural-signal engine (ingest → flatten → decode) for brain-compute
 interfaces. **Planning stage:** the docs are complete and current; the code is
 empty scaffolding (no logic has been written yet).
 
+The model layer is deliberately separate from the engine: foundation models
+(e.g. Meta's Universal Brain Model, Dec 2026) are guests behind the engine's
+interface — bundled default, BYOK, verticals. See `docs/MODELS.md`.
+
 ## Read these first (in order)
 
 1. `docs/PLAN.md` — the master plan: phases, tech stack, repository layout
-2. `docs/LOG.md` — the development log; the latest entries give current status
-3. `docs/FOLDER_GUIDE.md` — what every folder is for, in plain English
+2. `docs/MODELS.md` — the model layer: how UNSE relates to foundation models
+3. `docs/LOG.md` — the development log; the latest entries give current status
+4. `docs/FOLDER_GUIDE.md` — what every folder is for, in plain English
 
 ## Conventions
 
@@ -30,11 +35,14 @@ empty scaffolding (no logic has been written yet).
 - Proven rename procedure (2026-12-01): rename root + `unse/` package folders,
   case-insensitive scrub of all docs, append a `LOG.md` entry.
 
-## Current status (2026-12-01)
+## Current status (2026-12-15)
 
 - Rename complete; all materials intact. Structure on disk matches the layout
   tree in `docs/PLAN.md`. Repository initialized for public release (2026-12-02):
   `README.md`, `pyproject.toml` (metadata stub), and `.gitignore` exist at root.
+- Model-layer positioning refresh complete (2026-12-15, post-Meta-UBM release):
+  `docs/MODELS.md` added, PLAN/README updated, Phase 4X registered as a dated
+  extension. No code changes.
 - Next: **Phase 1 — package scaffold + Universal Signal Object**
   (`unse/core/`, see `docs/PLAN.md`). No tests or lint config exist yet —
   Phase 1 step 1 creates them (and replaces the `pyproject.toml` stub with

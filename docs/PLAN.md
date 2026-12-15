@@ -9,6 +9,7 @@ A unified **engine + library** for ingesting any neural signal format, flattenin
 - **Library** = the primary identity (`import unse`) — an SDK developers build on
 - **Interfaces** = the faces of the engine: library, CLI, API (FastAPI), MCP tools (AI agents), dashboard
 - **Not** an app (except the dashboard is app-*like*), **not** an AI skill — AI agents *operate* UNSE via MCP; they don't "learn" it
+- **Model layer** = the engine's guests: bundled default (UBM), BYOK, verticals — see `docs/MODELS.md`
 
 ## Design principles
 
@@ -33,7 +34,7 @@ unified-neural-signal-engine/
 │   ├── data/           # Downloaded datasets (gitignored)
 │   └── results/        # Tables, plots, conclusions
 ├── tests/              # Unit + integration tests
-├── docs/               # PLAN.md, LOG.md, references
+├── docs/               # PLAN.md, MODELS.md, LOG.md, references
 ├── assets/             # Diagrams, screenshots
 └── .src/               # Original planning docs (proposal, hypothesis)
 ```
@@ -66,9 +67,16 @@ unified-neural-signal-engine/
 13. Metrics: accuracy, kappa, std across subjects, time-to-decoder, per-modality breakdown
 14. Output: `benchmarks/results/` tables + plots; conclusion written from data, whatever it says
 
+### Phase 4X — Foundation-model arm (added 2026-12-15, after Meta's UBM release)
+
+- **Separately registered extension:** the 3-arm pre-registration above is untouched; this arm runs only when the Phase 5 UBM adapter exists.
+- Arm: `universal-brain-base` linear probe on flatten-on USO — tests whether flattening helps foundation-model probes too (the "flattening may hurt deep nets" risk, extended to the foundation-model regime).
+- UBM weights are CC BY-NC 4.0 (research use); the adapter stays isolated behind the model registry (`docs/MODELS.md`).
+
 ### Phase 5 — Interfaces
 
 15. Decoder Lab: FBCSP+SVM, xDAWN+LDA, EEGNet (braindecode), Optuna search
+- Model socket (added 2026-12-15): model registry + bundled UBM adapter (USO → UBM input contract: MNI305 positions, device-specific filtering, windows) + BYOK plug-point — see `docs/MODELS.md`
 16. FastMCP server: `ingest/inspect/calibrate/flatten/epoch/search_decoder/evaluate/export` as agent tools with structured reports + plot artifacts
 17. Typer CLI: pipeable verbs
 
@@ -84,3 +92,5 @@ unified-neural-signal-engine/
 - Flattening may help classic decoders (LDA/CSP) but hurt deep nets (EEGNet) — the 3-arm experiment tests exactly this
 - Artifacts cannot be fully removed blind; UNSE reports what was removed and with what confidence
 - Cross-subject/cross-device generalization is an open problem in BCI; UNSE reduces friction, does not solve it
+- External foundation-model dependence (added 2026-12-15): UBM is v0.1 (subset-trained, breaking updates promised) and CC BY-NC — the adapter is isolated behind the model registry and all UBM-dependent benchmark arms are optional; no core phase depends on it
+- Self-tuning loop (design note, `docs/MODELS.md`): pipeline parameters may adapt to usage — every auto-adjustment is a provenance entry and tuning respects held-out discipline
