@@ -27,6 +27,7 @@ Think of this as the project's office drawer.
 | `PLAN.md` | The master plan (technical). What we are building, in what order (6 phases), and what risks we have honestly admitted to. |
 | `PLAN_PLAIN_ENGLISH.md` | The same master plan explained for non-engineers — including the "big bet" of flattening and why we test it as a fair contest. |
 | `MODELS.md` | How UNSE relates to brain foundation models (Meta's Universal Brain Model and future ones): the bundled default, bring-your-own-model, and the "vertical" specialists — plus the rules that keep the engine universal. |
+| `PHASE1.md` | The detailed Phase 1 execution plan (sprint draft): step-by-step build order, binding design decisions, test gates, and commit points for the first working code. |
 | `LOG.md` | The diary. Every work session gets a dated entry: what was decided, what was done, what comes next. |
 | `FOLDER_GUIDE.md` | The file you are reading right now. |
 
