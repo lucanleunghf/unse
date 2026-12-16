@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any
 
 import numpy as np
 import pytest
@@ -40,9 +40,8 @@ def test_create_builds_time_coordinates_from_fs() -> None:
     assert uso.channel_names == ["ch0", "ch1", "ch2", "ch3"]
     assert uso.metadata.subject == "S001"
     expected_time = np.arange(1000) / 250.0
-    time_coords: Any = uso.data.coords
-    time_coord = cast("Any", time_coords["time"])
-    np.testing.assert_allclose(np.asarray(time_coord), expected_time)
+    time_coords: Any = uso.data.coords  # type: ignore
+    np.testing.assert_allclose(np.asarray(time_coords["time"]), expected_time)
 
 
 def test_provenance_is_auto_created_and_appendable() -> None:
