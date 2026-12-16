@@ -1,6 +1,6 @@
 # UNSE — Unified Neural Signal Engine
 
-*Working name. Pre-implementation research project.*
+*Working name. Phase 1 complete — the foundation is built.*
 
 One question: what if one tool could read ANY brain signal?
 
@@ -20,11 +20,13 @@ processing standard that gets *any* format into shape for models like it:
 any format → Universal Signal Object → foundation models. See
 `docs/MODELS.md`.
 
-**Status: planning stage.** The design documents are complete and current.
-Positioning refreshed December 2026 after the Universal Brain Model
-release; see `docs/MODELS.md`. The code is empty scaffolding — no logic
-has been written yet. Implementation follows the phased plan in
-`docs/PLAN.md`.
+**Status: Phase 1 complete (December 2026).** The foundation is built and
+tested: the Universal Signal Object (one common representation for any neural
+signal), an append-only provenance graph (a receipt for every operation), and
+lossless `.unse` persistence (save → load with bitwise-identical data). 23 tests
+pass; ruff and pyright (strict) are clean. Positioning refreshed December 2026
+after the Universal Brain Model release; see `docs/MODELS.md`. Next: Phase 2 —
+format ingestion (EDF/EDF+ first), per `docs/PLAN.md`.
 
 ## Repository map
 
@@ -33,7 +35,7 @@ has been written yet. Implementation follows the phased plan in
 - `docs/MODELS.md` — the model layer: bundled default, BYOK, verticals
 - `docs/FOLDER_GUIDE.md` — the repo map, for non-engineers
 - `docs/LOG.md` — development log
-- `unse/` — package skeleton (empty for now)
+- `unse/` — the engine package; `unse/core/` holds the Phase 1 foundation (USO, provenance, persistence)
 - `benchmarks/` — the testing ground (datasets stay out of version control)
 
 ## Author

@@ -65,3 +65,14 @@
 ## 2026-12-15 (session 3)
 - **Internal funding roadmap filed** (`.src/funding-roadmap.md`, gitignored — exists on disk only, never committed). Sequencing settled with the owner: the near-term entries are HKSTP Ideation (solo standard track, window 31 Dec–14 Jan), the Phase 1–2 build, and the YC Spring 2027 filing (deadline 15 Feb); everything else is an explicitly-labeled watch list. No strategic detail in this public entry, per the owner's instruction.
 - **Status:** planning stage, Phase 1 execution pending — unchanged.
+
+## 2026-12-17 — Phase 1 complete
+- **Phase 1 executed end-to-end per `docs/PHASE1.md` (Steps 0–5).** The foundation is built, tested, and pushed. Commits: `7adf985` (relay protocol) → `b27c956` (scaffold) → `1097d1d` (provenance) → `0fba933` (USO) → `fdcc097` (typing escape) → `e2bce20` (persistence + round-trip gate) → this close-out.
+- **`unse/core/provenance.py`** — `ProvenanceEntry` (frozen pydantic: op, params, UTC ts) + `ProvenanceGraph` (append-only; `append`, immutable `entries` view, `last`, `to_jsonl`/`from_jsonl` exact round-trip). 5 tests.
+- **`unse/core/uso.py`** — `Modality` + `ChannelType` (StrEnum), `USOMetadata` (pydantic; positive-finite fs, name/type length consistency, ≥1 channel), `USO` (xarray DataArray-backed, dims time×channel; owns metadata + auto-created provenance; `USO.create` builds time coord as arange(n)/fs; constructor rejects wrong dims / channel-count mismatch). 11 tests.
+- **`unse/core/persistence.py`** — `.unse` save/load. Binding layout honored: `signal.zarr` (numeric float64 only) + `metadata.json` + `provenance.jsonl`; channel names live in metadata, NOT zarr coords (zarr v3 string-dtype portability trap); time coord recomputed on load. `save`/`load` re-exported from `unse` top level. **The phase gate passes:** round-trip is bitwise-identical (`np.array_equal`), metadata `==`, provenance jsonl-identical; missing/incomplete paths raise cleanly. 7 tests.
+- **Scaffold:** `pyproject.toml` rewritten (hatchling; numpy/pydantic≥2/xarray/zarr≥3; dev pytest/ruff/pyright; ruff line-length 100 py311 E/F/W/I/UP/B/SIM/RUF; pyright strict; pytest testpaths tests). `uv.lock` committed. `unse/__init__.py` v0.1.0 + public re-exports.
+- **Gates (final):** 23 tests pass · `ruff check .` clean · `pyright` strict 0 errors. Narrow `type: ignore` used only where xarray/zarr typing is weak (sanctioned by PHASE1.md).
+- **Relay note:** the GLM coding-plan leg expired mid-sprint (after Step 3); the Alibaba/Qwen leg finished Steps 3-fix → 4 → 5 in the same session (memory intact, no git handoff needed). The relay model worked as designed — one leg earlier than scheduled. No deviation from PHASE1.md design decisions.
+- **README** status updated: Phase 1 complete, foundation built and tested; repository-map `unse/` row updated.
+- **Status:** Phase 1 complete. Next: Phase 2 — format ingestion (EDF/EDF+ reader in `unse/ingest/`, reader protocol per PLAN.md), on the owner's go.
