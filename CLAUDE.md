@@ -24,6 +24,21 @@ interface — bundled default, BYOK, verticals. See `docs/MODELS.md`.
 - `docs/` is the source of truth. Point to it — never duplicate it in other
   files (the project's own "zero duplicated logic" rule, applied to docs).
 
+## Session protocol (the relay)
+
+Every session, in order:
+
+1. Read the tail of `docs/LOG.md` — current status lives in the last entry.
+2. `git pull` — the repo is the transport between agent legs.
+3. Work in small green increments; never leave a file half-done at a stopping
+   point.
+4. Append a dated `docs/LOG.md` entry.
+5. `git push`.
+
+Sessions end at milestone boundaries. Any agent (Claude Code, opencode, any
+model) booting in this folder follows the same protocol — the handoff is the
+repo, never a session.
+
 ## CRITICAL open item — the name is TENTATIVE
 
 - "UNSE" (Unified Neural Signal Engine) is a placeholder. The owner will
